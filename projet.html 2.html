@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>calculatrice Scientifique</title>
+  <style class="text/css">
+   body {
+    font-family: Arial, sans-serif;
+    background: #f0f0f0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 100vh;
+    margin: 0;}
+  
+   .row {
+    background-color: yellow;
+   };
+   .calculator {
+    background: #ffffff;
+    border-radius: 10px;
+    box-shadow: 0 0 20px rgba(87, 16, 16, 0.1);
+    padding: 20px;
+    width: 360px;}
+  
+  
+   .display {
+    background: #222;
+    color: #0f0;
+    font-size: 24px;
+    text-align: right;
+    padding: 10px;
+    border-radius: 5px;
+    margin-bottom: 15px;
+    height: 40px;
+    overflow-x: auto;}
+  
+  
+   .buttons {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 10px;}
+  
+  
+   .buttons button {
+    padding: 15px;
+    font-size: 16px;
+    border: none;
+    border-radius: 5px;
+    background: #e0e0e0;
+    cursor: pointer;
+    transition: background 0.5s ease;}
+  
+  
+   .buttons button:hover {
+    background: #d0d0d0;}
+  
+  
+   .equal {
+    grid-column: span 2;
+    background: #1776e3;
+    color: rgb(73, 25, 249);}
+  
+  
+   .equal:hover {
+    background: #5159f3;}
+  </style> 
+</head>
+<body>
+    <div class="calculator">
+    <div class="header">calculatrice scientifique</div>
+     <div class="display">0</div>
+     
+     <div class="Fanelle">
+       <span>DEG</span>
+       <span>F-E</span>
+     </div>
+     
+     <div class="Amaury">
+       <span>MC</span>
+       <span>MR</span>
+       <span>M+</span>
+       <span>M-</span>
+       <span>MS</span>
+       <span>MV</span>
+     </div>
+    
+     <div class="Oulick">
+      <button>Trigonometrie</button>
+      <button>Fonction</button>
+     </div>
+
+     <div class="buttons">
+        <button onclick="second()">2<sup>nd</sup></button>
+        <button onclick="insert('Math.PI')">π</button>
+        <button onclick="insert('Math.E')">e</button>
+        <button onclick="exp()">exp</button>
+        <button onclick="mod()">mod</button>
+        <button onclick="log()">log</button>
+        <button onclick="ln()">ln</button>
+        <button onclick="factorial()">n!</button>
+        <button onclick="power()">xʸ</button>
+        <button onclick="square()">x²</button>
+        <button onclick="sqrt()">√x</button>
+        <button onclick="tenPower()">10^x</button>
+        <button onclick="inverse()">1/x</button>
+        <button onclick="abs()">|x|</button>        
+        <button onclick="changeSign()">+/-</button>
+        <button onclick="cosinus()"
+        data-primary="cos"
+        data-secondary="cos⁻¹" 
+        data-func-primary="cosinus"
+        data-func-secondary="acosinus"
+        >
+        cos</button>
+        
+        <button 
+        onclick="sinus()" 
+        data-primary="sin" 
+        data-secondary="sin⁻¹" 
+        data-func-primary="sinus" 
+        data-func-secondary="asinus"
+      >
+        sin
+      </button>
+      
+        <button 
+        onclick="tangente()"
+        data-primary="tan"
+        data-secondary="tan⁻¹" 
+        data-func-primary="tangente"
+        data-func-secondary="atangente"
+        >tan </button>
+       
+        <button onclick="insert('(')">(</button>
+        <button onclick="insert(')')">)</button>
+        <button onclick="insert('7')">7</button>
+        <button onclick="insert('8')">8</button>
+        <button onclick="insert('9')">9</button>
+        <button onclick="clearDisplay()">C</button>
+        <button onclick="backspace()">⌫</button>
+        <button onclick="insert('4')">4</button>
+        <button onclick="insert('5')">5</button>
+        <button onclick="insert('6')">6</button>
+        <button onclick="insert('*')">×</button>
+        <button onclick="insert('/')">÷</button>
+        <button onclick="insert('1')">1</button>
+        <button onclick="insert('2')">2</button>
+        <button onclick="insert('3')">3</button>
+        <button onclick="insert('+')">+</button>
+        <button onclick="insert('-')">−</button>
+        <button onclick="insert('0')">0</button>
+        <button onclick="insert('.')">.</button>
+        <button onclick="calculate()" class="equal">=</button></div>
+   </div>
+  <script> let display = "";
+
+    function updateDisplay() {
+        const displayElement = document.querySelector(".display");
+        if (displayElement) {
+            displayElement.textContent = display || "0";
+        }
+    }
+    
+    function insert(value) {
+        if (value === 'Math.PI') {
+          display += Math.PI.toString();
+      } else if (value === 'Math.E') {
+        display += Math.E.toString();
+      } else {
+        display += value;
+     }
+     updateDisplay();
+    }
+
+
+    
+    function clearDisplay() {
+        display = "";
+        updateDisplay();
+    }
+    
+    function backspace() {
+        display = display.slice(0, -1);
+        updateDisplay();
+    }
+    
+    function calculate() {
+        try {
+            display = eval(display).toString();
+        } catch {
+            display = "Erreur";
+        }
+        updateDisplay(); 
+    }
+    
+    function square() {
+        try {
+            display = Math.pow(eval(display), 2).toString();
+        } catch {
+            display = "Erreur";
+        }
+        updateDisplay();
+    }
+    
+    function sqrt() {
+        try {
+            display = Math.sqrt(eval(display)).toString();
+        } catch {
+            display = "Erreur";
+        }
+        updateDisplay();
+    }
+    
+    function power() {
+        display += "**";
+        updateDisplay();
+    }
+    
+    function tenPower() {
+        try {
+            display = Math.pow(10, eval(display)).toString();
+        } catch {
+            display = "Erreur";
+        }
+        updateDisplay();
+    }
+    
+    function log() {
+        try {
+            display = Math.log10(eval(display)).toString();
+        } catch {
+            display = "Erreur";
+        }
+        updateDisplay();
+    }
+    
+    function ln() {
+        try {
+            display = Math.log(eval(display)).toString();
+        } catch {
+            display = "Erreur";
+        }
+        updateDisplay();
+    }
+    
+    function factorial() {
+        try {
+            let n = Math.floor(eval(display));
+            if (n < 0) throw new Error();
+            let fact = 1;
+            for (let i = 1; i <= n; i++) {
+                fact *= i;
+            }
+            display = fact.toString();
+        } catch {
+            display = "Erreur";
+        }
+        updateDisplay();
+    }
+    
+    function cosinus() {
+        try {
+            display = Math.cos(eval(display)).toString();
+        } catch {
+            display = "Erreur";
+        }
+        updateDisplay();
+    }
+    function acosinus () {
+        try{
+            display = Math.asin(eval(display)).toString();
+        }
+        catch{
+            display = "Erreur";
+        }
+        updateDisplay();
+    }
+    
+    function sinus() {
+        try {
+            display = Math.sin(eval(display)).toString();
+        } catch {
+            display = "Erreur";
+        }
+        updateDisplay();
+    }
+    
+    
+    function asinus(){
+        try{
+            display = Math.asin(eval(display)).toString();
+        }
+        catch{
+            display = "Erreur";
+        }
+        updateDisplay();
+    }
+    
+    function tangente() {
+        try {
+            display = Math.tan(eval(display)).toString();
+        } catch {
+            display = "Erreur";
+        }
+        updateDisplay();
+    }
+    function atangente() {
+        try{
+            display = Math.atan(eval(display)).toString();
+        }
+        catch{
+            display = "Erreur";
+        }
+        updateDisplay();
+    }
+    function abs() {
+        try {
+            display = Math.abs(eval(display)).toString();
+        } catch {
+            display = "Erreur";
+        }
+        updateDisplay();
+    }
+    
+    function inverse() {
+        try {
+            display = (1 / eval(display)).toString();
+        } catch {
+            display = "Erreur";
+        }
+        updateDisplay();
+    }
+    
+    function mod() {
+        display += "%";
+        updateDisplay();
+    }
+    
+    function exp() {
+        try {
+            display = Math.exp(eval(display)).toString();
+        } catch {
+            display = "Erreur";
+        }
+        updateDisplay();
+    }
+    
+    function changeSign() {
+        try {
+            display = (-eval(display)).toString();
+        } catch {
+            display = "Erreur";
+        }
+        updateDisplay();
+    }
+    let secondMode = false;
+
+  function second() {
+  secondMode = !secondMode;
+
+  document.querySelectorAll('.buttons button').forEach(btn => {
+    const primary = btn.getAttribute('data-primary');
+    const secondary = btn.getAttribute('data-secondary');
+    const funcPrimary = btn.getAttribute('data-func-primary');
+    const funcSecondary = btn.getAttribute('data-func-secondary');
+
+    if (primary && secondary) {
+      btn.textContent = secondMode ? secondary : primary;
+      if (funcPrimary && funcSecondary) {
+        btn.setAttribute('onclick', secondMode ? `${funcSecondary}()` : `${funcPrimary}()`);
+      }
+    }
+  });
+ }
+
+   
+    
+    document.addEventListener("DOMContentLoaded"), updateDisplay</script>
+    
+</body>
+</html> 
